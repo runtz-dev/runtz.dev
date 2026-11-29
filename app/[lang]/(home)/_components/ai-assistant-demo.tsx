@@ -11,9 +11,8 @@ const steps = [
   { name: 'runtz_suggest_fix', detail: 'axios 1.7.4 → 1.8.2', start: 2500, done: 3150 },
 ];
 
-export function AiAssistantDemo({ copy, onComplete }: {
+export function AiAssistantDemo({ copy }: {
   copy: AiAssistantDemoCopy;
-  onComplete: () => void;
 }) {
   const root = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -22,7 +21,6 @@ export function AiAssistantDemo({ copy, onComplete }: {
   const duration = ANSWER_START + copy.answer.length * 18 + 700;
   const playing = visible && !hidden;
   const time = useDemoClock({ duration, playing, reducedMotion: reduced });
-  const finished = time >= duration;
   const question = copy.question.slice(0, Math.max(0, Math.floor((time - 180) / 23)));
   const answer = copy.answer.slice(0, Math.max(0, Math.floor((time - ANSWER_START) / 18)));
   const questionComplete = question.length === copy.question.length;
@@ -45,14 +43,10 @@ export function AiAssistantDemo({ copy, onComplete }: {
     };
   }, []);
 
-  useEffect(() => {
-    if (finished) onComplete();
-  }, [finished, onComplete]);
-
   return (
-    <figure ref={root} className="rz-ai-conversation mt-auto min-w-0 pt-6">
+    <figure ref={root} className="rz-ai-conversation flex min-w-0 flex-1 flex-col">
       <figcaption className="sr-only">{copy.label} {copy.question} {copy.answer}</figcaption>
-      <div className="relative overflow-hidden rounded-xl border border-[#33445d] bg-[#0b111c] text-[#d9e5f6] shadow-[0_12px_32px_-24px_rgba(0,0,0,0.6)]">
+      <div className="relative flex-1 overflow-hidden rounded-xl border border-[#33445d] bg-[#0b111c] text-[#d9e5f6] shadow-[0_12px_32px_-24px_rgba(0,0,0,0.6)]">
         <div className="rz-ai-window-bar flex min-h-9 items-center border-b border-white/7 bg-white/[0.025] px-3">
           <span aria-hidden="true" className="flex gap-1.5">
             <span className="size-1.5 rounded-full bg-[#b56665]" />

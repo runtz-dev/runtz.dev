@@ -19,7 +19,6 @@ import {
   SecondaryLink,
 } from './_components/marketing';
 import { ScanShowcase } from './_components/scan-showcase';
-import { InstallJourney } from './_components/install-journey';
 import { DeveloperWorkflow } from './_components/developer-workflow';
 import { InstallMethodTabs } from './_components/install-method-tabs';
 import { IntroVideo } from './_components/intro-video';
@@ -140,9 +139,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <ScanShowcase cards={copy.platform.cards} locale={locale} />
       </section>
 
-      <section className="mx-auto w-full max-w-[1400px] px-6 py-10 md:px-12 md:py-12">
-        <InstallJourney labels={copy.developerWorkflow} locale={locale} />
-      </section>
+      <DeveloperWorkflow copy={copy.developerWorkflow} locale={locale} />
 
       <section className="mx-auto w-full max-w-[1400px] px-6 py-10 md:px-12 md:py-12">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch">
@@ -163,8 +160,6 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
           />
         </div>
       </section>
-
-      <DeveloperWorkflow copy={copy.developerWorkflow} locale={locale} />
 
       <section className="mx-auto w-full max-w-[1400px] px-6 py-10 md:px-12 md:py-12">
         <h2 className="text-center text-3xl font-semibold text-[#2f7eff] dark:text-[#6db5ff] md:text-4xl">

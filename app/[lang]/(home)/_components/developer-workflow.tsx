@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   Braces,
   ChevronDown,
@@ -16,8 +16,11 @@ import {
 import type { LandingCopy } from '@/lib/landing-copy';
 import type { Locale } from '@/lib/i18n';
 import { sitePath } from '@/lib/shared';
+import { workflowSectionCopy } from '@/lib/workflow-section-copy';
 import { AiWorkflowPanel } from './ai-workflow-panel';
-import { WarpField } from './shaders';
+import { WebWorkflowPanel } from './web-workflow-panel';
+import { InstallJourney } from './install-journey';
+import { WorkflowCard } from './workflow-card';
 
 const packageJsonLines = JSON.stringify({
   name: 'acme-api',
@@ -83,7 +86,7 @@ function VsCodeMockup({ copy, enabled }: { copy: LandingCopy['developerWorkflow'
       ref={root}
       style={geometry}
       data-playing={enabled && visible && !hidden && !!geometry}
-      className="rz-vscode-demo pointer-events-none relative mt-6 min-h-[300px] min-w-0 max-w-full flex-1 overflow-hidden rounded-2xl border border-white/15 bg-[#181818] text-[#cccccc] shadow-2xl shadow-[#071222]/35"
+      className="rz-vscode-demo pointer-events-none relative min-h-[300px] min-w-0 max-w-full flex-1 overflow-hidden rounded-2xl border border-white/15 bg-[#181818] text-[#cccccc] shadow-2xl shadow-[#071222]/35"
       aria-hidden="true"
     >
       <div className="rz-vscode-canvas absolute inset-0 flex min-h-0 flex-col">
@@ -189,45 +192,25 @@ function VsCodeMockup({ copy, enabled }: { copy: LandingCopy['developerWorkflow'
   );
 }
 
-function VsCodePanel({ copy, autoStart }: { copy: LandingCopy['developerWorkflow']; autoStart: boolean }) {
+function VsCodePanel({ copy }: { copy: LandingCopy['developerWorkflow'] }) {
   const [replayKey, setReplayKey] = useState(0);
-  const [manualStart, setManualStart] = useState(false);
 
   function replay() {
-    setManualStart(true);
     setReplayKey(value => value + 1);
   }
 
   return (
-    <article
+    <WorkflowCard
+      title={copy.vscodeTitle}
+      accent={copy.vscodeTitleAccent}
+      body={copy.vscodeBody}
+      href="https://marketplace.visualstudio.com/items?itemName=Runtz.runtz-security"
+      external
+      onFocus={replay}
       onPointerEnter={event => { if (event.pointerType === 'mouse') replay(); }}
-      className="rz-vscode-card relative flex min-h-[430px] min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#071222]/10 bg-[#f7fbff]/88 p-6 text-[#071222] rz-soft-shadow transition-[border-color,box-shadow] duration-300 hover:border-[#2f7eff]/45 hover:shadow-[0_18px_48px_-24px_rgba(47,126,255,0.35)] motion-reduce:transition-none dark:border-[#213047] dark:bg-[#0d1420]/90 dark:text-[#eaf4ff] dark:hover:border-[#6db5ff]/45 sm:p-8"
     >
-      <WarpField
-        speed={0.5}
-        className="mask-[radial-gradient(120%_120%_at_92%_0%,#000,transparent_72%)]"
-      />
-      <div className="relative z-10 flex flex-1 flex-col">
-        <h2 className="max-w-xl text-3xl font-semibold leading-[1.15] xl:text-[34px]">
-          <a
-            href="https://marketplace.visualstudio.com/items?itemName=Runtz.runtz-security"
-            target="_blank"
-            rel="noreferrer noopener"
-            onFocus={replay}
-            className="group/title inline-block max-w-full rounded-sm no-underline transition-colors duration-300 hover:text-[#245f9d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f7eff] motion-reduce:transition-none dark:hover:text-[#c9e3ff] dark:focus-visible:outline-[#6db5ff]"
-          >
-            {copy.vscodeTitle}{' '}
-            <span className="block text-[#63758e] transition-colors duration-300 group-hover/title:text-[#3978ba] motion-reduce:transition-none dark:text-[#8da7c8] dark:group-hover/title:text-[#b8d9ff]">
-              {copy.vscodeTitleAccent}
-            </span>
-          </a>
-        </h2>
-        <p className="mt-4 max-w-xl text-sm leading-6 text-[#53657d] dark:text-[#b8cbe4] sm:text-base sm:leading-7">
-          {copy.vscodeBody}
-        </p>
-        <VsCodeMockup key={replayKey} copy={copy} enabled={autoStart || manualStart} />
-      </div>
-    </article>
+      <VsCodeMockup key={replayKey} copy={copy} enabled />
+    </WorkflowCard>
   );
 }
 
@@ -238,14 +221,19 @@ export function DeveloperWorkflow({
   copy: LandingCopy['developerWorkflow'];
   locale: Locale;
 }) {
-  const [assistantFinished, setAssistantFinished] = useState(false);
-  const finishAssistant = useCallback(() => setAssistantFinished(true), []);
+  const words = workflowSectionCopy[locale];
 
   return (
-    <section className="mx-auto w-full max-w-[1400px] px-6 py-10 md:px-12 md:py-12">
+    <section id="workflow" aria-labelledby="workflow-heading" className="mx-auto w-full max-w-[1400px] px-6 py-10 md:px-12 md:py-12">
+      <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+        <h2 id="workflow-heading" className="text-3xl font-semibold leading-tight text-[#2f7eff] dark:text-[#6db5ff] md:text-4xl">{words.title}</h2>
+        <p className="mt-4 text-base leading-7 text-[#53657d] dark:text-[#b8cbe4]">{words.body}</p>
+      </div>
       <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
-        <AiWorkflowPanel locale={locale} onDemoComplete={finishAssistant} />
-        <VsCodePanel copy={copy} autoStart={assistantFinished} />
+        <InstallJourney labels={copy} locale={locale} />
+        <WebWorkflowPanel locale={locale} />
+        <AiWorkflowPanel locale={locale} />
+        <VsCodePanel copy={copy} />
       </div>
     </section>
   );
