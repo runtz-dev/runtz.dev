@@ -1,37 +1,18 @@
 'use client';
 
-import Link from 'next/link';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { LandingCopy } from '@/lib/landing-copy';
 import { localizedPath, type Locale } from '@/lib/i18n';
 import { docsRoute } from '@/lib/shared';
+import { workflowSectionCopy } from '@/lib/workflow-section-copy';
 import { CopyCommandButton } from './copy-command-button';
+import { WorkflowCard } from './workflow-card';
+import { PipelineDemo } from './pipeline-demo';
 
 const targets = [
   { id: 'unix', label: 'Linux & macOS' },
   { id: 'windows', label: 'Windows' },
 ] as const;
-
-const words = {
-  en: {
-    title: 'Your workflow. Your choice.',
-    body: 'Scan through the web interface, use the Go CLI, or automate scans in your CI/CD pipelines. Choose the workflow that fits your team.',
-    install: 'Get started with the CLI',
-    docs: 'Installation guide',
-  },
-  'pt-br': {
-    title: 'Seu fluxo. Sua escolha.',
-    body: 'Execute scans pela interface web, use a CLI em Go ou automatize seus pipelines de CI/CD. Escolha o fluxo que funciona para sua equipe.',
-    install: 'Comece pela CLI',
-    docs: 'Guia de instalação',
-  },
-  es: {
-    title: 'Tu flujo. Tu elección.',
-    body: 'Ejecuta análisis desde la interfaz web, usa la CLI en Go o automatízalos en tus pipelines de CI/CD. Elige el flujo que funciona para tu equipo.',
-    install: 'Empieza con la CLI',
-    docs: 'Guía de instalación',
-  },
-};
 
 export function InstallJourney({ labels, locale }: {
   labels: LandingCopy['developerWorkflow'];
@@ -40,7 +21,7 @@ export function InstallJourney({ labels, locale }: {
   const [target, setTarget] = useState(0);
   const id = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const copy = words[locale];
+  const copy = workflowSectionCopy[locale].cli;
   const selected = targets[target];
   const command = selected.id === 'windows'
     ? 'irm https://runtz.dev/install.ps1 | iex'
@@ -59,14 +40,9 @@ export function InstallJourney({ labels, locale }: {
   }
 
   return (
-    <div className="grid gap-8 text-[#071222] dark:text-[#f4f4f5] lg:grid-cols-2 lg:items-center lg:gap-16">
-      <div className="max-w-xl">
-        <h2 className="text-3xl leading-tight font-semibold sm:text-4xl lg:text-[42px]">{copy.title}</h2>
-        <p className="mt-5 text-base leading-7 text-[#53657d] dark:text-[#a8b5c6]">{copy.body}</p>
-      </div>
-
-      <div className="min-w-0">
-        <h3 className="text-xl leading-7 font-medium">{copy.install}</h3>
+    <WorkflowCard {...copy} href={localizedPath(locale, `${docsRoute}/install-cli`)}>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <h4 className="text-base font-medium">{copy.install}</h4>
         <div className="mt-4 mb-3">
           <div role="tablist" aria-label={labels.installMethodLabel} className="flex gap-2">
             {targets.map((item, index) => {
@@ -95,10 +71,8 @@ export function InstallJourney({ labels, locale }: {
           <pre className="min-w-0 flex-1 whitespace-pre-wrap break-all font-mono text-sm leading-6 text-[#ededed]"><code><span aria-hidden="true" className="select-none text-[#7d8793]">{selected.id === 'windows' ? '> ' : '$ '}</span>{command}</code></pre>
           <CopyCommandButton key={selected.id} value={command} label={labels.copyCommand} copiedLabel={labels.copied} className="!text-[#a8b5c6]" />
         </div>
-        <p className="mt-4 text-sm leading-6 text-[#53657d] dark:text-[#8f9bab]">
-          <Link className="rounded-sm underline-offset-4 transition-colors hover:text-[#071222] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f7eff] dark:hover:text-[#eaf4ff]" href={localizedPath(locale, docsRoute + '/install-cli')}>{copy.docs}</Link>
-        </p>
+        <PipelineDemo locale={locale} />
       </div>
-    </div>
+    </WorkflowCard>
   );
 }

@@ -940,6 +940,10 @@ html > body[data-scroll-locked] {
   77%, 100% { opacity: 1; transform: translateY(0); }
 }
 
+/* Pause the workflow previews while they are outside the viewport. */
+.rz-pipeline-demo:not([data-playing='true']) *,
+.rz-workspace-demo:not([data-playing='true']) * { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
   .rz-terminal-cursor,
   .rz-scan-receipt-sending::before { animation: none; }
