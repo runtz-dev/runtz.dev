@@ -11,6 +11,8 @@ import { useDemoClock } from './use-demo-clock';
 
 const icons = [Boxes, Container, Server, Code, ScanLine, ShipWheel, Cloud];
 const CLOUD_SCAN_INDEX = icons.length - 1;
+// Keep the card/demo indexes stable while presenting the planned DAST module last.
+const scanOrder = [0, 1, 2, 3, 5, 6, 4];
 const providers = [
   { name: 'Google Cloud', shortName: 'GCP', Icon: GCPIcon },
   { name: 'Amazon Web Services', shortName: 'AWS', Icon: AWSIcon },
@@ -69,8 +71,8 @@ function ScanAutoTransition({ playing, reducedMotion, locale, onComplete }: {
 
   if (reducedMotion) return null;
   const label = playing ? copy.next.replace('{seconds}', String(remaining)) : copy.paused;
-  return <span role="timer" aria-live="off" aria-label={label} title={label} className="flex shrink-0 items-center gap-2 font-mono text-xs tabular-nums text-[#8f969f]">
-    <span aria-hidden="true" className="h-px w-10 overflow-hidden bg-white/15"><span className="block h-full origin-left bg-[#a1a1aa]" style={{ transform: `scaleX(${Math.max(0, 1 - elapsed / SCAN_ROTATION_MS)})` }} /></span>
+  return <span role="timer" aria-live="off" aria-label={label} title={label} className="flex shrink-0 items-center gap-2 font-mono text-xs tabular-nums text-[#8da7c8]">
+    <span aria-hidden="true" className="h-px w-10 overflow-hidden bg-[#6db5ff]/20"><span className="block h-full origin-left bg-[#6db5ff]" style={{ transform: `scaleX(${Math.max(0, 1 - elapsed / SCAN_ROTATION_MS)})` }} /></span>
     <span aria-hidden="true" className="w-5 text-right">{remaining}s</span>
   </span>;
 }
@@ -100,9 +102,9 @@ export function ScanShowcase({ cards, locale }: { cards: LandingCopy['platform']
       setProvider(value => value + 1);
       setScanCycle(value => value + 1);
     } else {
-      selectActive((active + 1) % cards.length);
+      selectActive(scanOrder[(scanOrder.indexOf(active) + 1) % scanOrder.length]);
     }
-  }, [active, provider, cards.length, selectActive]);
+  }, [active, provider, selectActive]);
 
   useEffect(() => {
     if (providerToFocus.current === null) return;
@@ -129,11 +131,12 @@ export function ScanShowcase({ cards, locale }: { cards: LandingCopy['platform']
   }, []);
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const position = scanOrder.indexOf(index);
     let next = index;
-    if (event.key === 'ArrowRight') next = (index + 1) % cards.length;
-    else if (event.key === 'ArrowLeft') next = (index - 1 + cards.length) % cards.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = cards.length - 1;
+    if (event.key === 'ArrowRight') next = scanOrder[(position + 1) % scanOrder.length];
+    else if (event.key === 'ArrowLeft') next = scanOrder[(position - 1 + scanOrder.length) % scanOrder.length];
+    else if (event.key === 'Home') next = scanOrder[0];
+    else if (event.key === 'End') next = scanOrder[scanOrder.length - 1];
     else return;
     event.preventDefault();
     selectActive(next);
@@ -151,7 +154,7 @@ export function ScanShowcase({ cards, locale }: { cards: LandingCopy['platform']
         setProvider(index);
         setScanCycle(value => value + 1);
       }}
-      className={`inline-flex min-h-8 items-center gap-2 rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6db5ff] sm:text-sm ${provider === index ? 'bg-white/10 text-white' : 'text-[#a1a1aa] hover:bg-white/5 hover:text-white'}`}
+      className={`inline-flex min-h-8 items-center gap-2 rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6db5ff] sm:text-sm ${provider === index ? 'bg-[#6db5ff]/12 text-[#a4cdff]' : 'text-[#a1a1aa] hover:bg-[#6db5ff]/5 hover:text-[#c9e3ff]'}`}
     ><Icon colored className="hidden size-4 sm:block" /><span>{shortName}</span></button>)}
   </div>;
 
@@ -161,12 +164,13 @@ export function ScanShowcase({ cards, locale }: { cards: LandingCopy['platform']
     className="text-[#071222] dark:text-[#f4f4f5]"
   >
     <div className="mx-auto max-w-4xl text-center">
-      <h2 className="text-3xl leading-tight font-semibold sm:text-4xl lg:text-[42px]">{copy.title}</h2>
+      <h2 className="text-3xl leading-tight font-semibold text-[#2f7eff] dark:text-[#6db5ff] sm:text-4xl lg:text-[42px]">{copy.title}</h2>
       <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#53657d] dark:text-[#a1a9b7]">{copy.body}</p>
     </div>
 
     <div role="tablist" aria-label={copy.modules} className="mx-auto mt-9 flex max-w-4xl flex-wrap justify-center gap-x-4 gap-y-5 sm:mt-10 sm:gap-x-3 lg:gap-x-5">
-      {cards.map((card, index) => {
+      {scanOrder.map(index => {
+        const card = cards[index];
         const ItemIcon = icons[index];
         const selected = active === index;
         return <button
@@ -174,9 +178,9 @@ export function ScanShowcase({ cards, locale }: { cards: LandingCopy['platform']
           role="tab" type="button" id={`${id}-tab-${index}`} aria-label={card.title}
           aria-selected={selected} aria-controls={`${id}-panel`} tabIndex={selected ? 0 : -1}
           onClick={event => { if (event.detail > 0) setFocused(false); selectActive(index); }} onKeyDown={event => navigate(event, index)}
-          className={`group flex w-16 flex-col items-center gap-3 rounded-lg py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f7eff] sm:w-20 lg:w-24 ${selected ? 'text-[#071222] dark:text-white' : 'text-[#617085] hover:text-[#071222] dark:text-[#939baa] dark:hover:text-white'}`}
+          className={`group flex w-16 flex-col items-center gap-3 rounded-lg py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f7eff] sm:w-20 lg:w-24 ${selected ? 'text-[#245f9d] dark:text-[#9cc8ff]' : 'text-[#617085] hover:text-[#245f9d] dark:text-[#939baa] dark:hover:text-[#b8d9ff]'}`}
         >
-          <span className={`flex size-14 items-center justify-center rounded-xl border transition-colors sm:size-16 ${selected ? 'border-[#071222]/40 bg-[#071222]/5 dark:border-white/45 dark:bg-white/6' : 'border-[#071222]/12 group-hover:border-[#071222]/30 dark:border-white/12 dark:group-hover:border-white/30'}`}>
+          <span className={`flex size-14 items-center justify-center rounded-xl border transition-colors sm:size-16 ${selected ? 'border-[#2f7eff]/60 bg-[#2f7eff]/10 text-[#245f9d] dark:border-[#6db5ff]/65 dark:bg-[#6db5ff]/12 dark:text-[#6db5ff]' : 'border-[#071222]/12 group-hover:border-[#2f7eff]/40 group-hover:bg-[#2f7eff]/5 dark:border-white/12 dark:group-hover:border-[#6db5ff]/45 dark:group-hover:bg-[#6db5ff]/5'}`}>
             <ItemIcon aria-hidden="true" className="size-6" strokeWidth={1.5} />
           </span>
           <span className="whitespace-nowrap">{index === 5 ? <><span className="sm:hidden">K8s</span><span className="hidden sm:inline">{copy.labels[index]}</span></> : copy.labels[index]}</span>
@@ -191,13 +195,13 @@ export function ScanShowcase({ cards, locale }: { cards: LandingCopy['platform']
         </div>)}
       </div>
 
-      <div ref={terminal} className="mt-6 overflow-hidden rounded-xl border border-black/20 bg-black dark:border-white/12 sm:mt-7">
+      <div ref={terminal} className="mt-6 overflow-hidden rounded-xl border border-[#2f7eff]/20 bg-black dark:border-[#6db5ff]/20 sm:mt-7">
         {demo
           ? <ScanTerminal key={`${active}-${provider}-${scanCycle}`} demo={demo} locale={locale} playing={playing} reducedMotion={reduced} header={active === CLOUD_SCAN_INDEX ? providerSelector : undefined} timer={timer} />
           : <div>
             <div className="flex min-h-12 items-center justify-between gap-3 border-b border-white/10 px-5 sm:px-6"><span className="font-mono text-[13px] text-[#aeb5c0]">DAST</span>{timer}</div>
             <div className="flex h-[340px] flex-col items-center justify-center px-6 py-10 text-center sm:h-[320px]">
-              <ScanLine aria-hidden="true" className="size-8 text-[#71717a]" strokeWidth={1.25} />
+              <ScanLine aria-hidden="true" className="size-8 text-[#6db5ff]" strokeWidth={1.25} />
               <p className="mt-5 text-base font-medium text-[#f4f4f5]">{copy.dastPreview}</p>
               <p className="mt-2 text-sm text-[#a1a1aa]">{copy.soon}</p>
               <Link href={localizedPath(locale, '/roadmap')} className="mt-5 rounded-sm text-sm text-[#a1a1aa] underline decoration-white/20 underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6db5ff]">{copy.roadmap}</Link>
