@@ -55,9 +55,46 @@ first scan. The Security service encrypts the stored secret. Scans repeat every
 
 ## Scan with Runtz CLI
 
-Install or update [Runtz CLI](/docs/install-cli), then run:
+The CLI setup has two steps: prepare cloud access, then run the Runtz commands.
+
+### 1. Prepare access
+
+Copy your **subscription ID** and create an application with **Reader** access
+on that subscription. Choose either method:
+
+**Via Azure Portal**
+
+1. Open **Microsoft Entra ID → App registrations → New registration**. Register
+   a dedicated application and copy the **application (client) ID** and
+   **directory (tenant) ID**.
+2. In **Subscriptions → your subscription → Access control (IAM)**, assign
+   **Reader** to the application's service principal.
+3. In the application's **Certificates & secrets**, create a client secret and
+   copy its **value**. Keep it for step 2; it is only shown when created.
+
+**Via Azure CLI**
+
+Use an identity authorized to register applications and assign roles. Choose a
+unique application name if `runtz-security` already exists:
 
 ```bash
+az login
+az account set --subscription YOUR_SUBSCRIPTION_ID
+az ad sp create-for-rbac --name runtz-security --role Reader --scopes /subscriptions/YOUR_SUBSCRIPTION_ID
+```
+
+Keep the output for step 2: `appId` is the client ID, `tenant` is the tenant ID
+and `password` is the client secret value.
+
+### 2. Run Runtz CLI
+
+If this is your first time, [install Runtz CLI](/docs/install-cli). Create a token
+under **API tokens** for the workspace that should receive your results, then run
+all the commands below in order. Fill in the configuration prompt with the
+credentials from step 1:
+
+```bash
+runtz update
 runtz login
 runtz azure config
 runtz azure
