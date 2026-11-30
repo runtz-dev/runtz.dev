@@ -46,10 +46,21 @@ conectar y los siguientes se repiten cada 12 horas.
 
 ## Scan with Runtz CLI
 
-[Instala la CLI](/docs/install-cli), inicia sesión con un token del workspace de
+### 1. Preparar acceso
+
+Copia el **ID de la cuenta AWS** y elige las **regiones** del scan. Sigue las
+instrucciones anteriores desde la consola AWS o AWS CLI para crear un usuario
+IAM dedicado con la política de solo lectura. Guarda el **access key ID** y la
+**secret access key** para completar la configuración en el siguiente paso.
+
+### 2. Ejecutar Runtz CLI
+
+[Instala la CLI](/docs/install-cli) si es la primera vez. Ejecuta los comandos
+de abajo en orden e inicia sesión con un token del workspace de
 destino y ejecuta:
 
 ```bash
+runtz update
 runtz login
 runtz aws config
 runtz aws

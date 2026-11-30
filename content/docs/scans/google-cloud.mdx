@@ -108,12 +108,49 @@ reads your local service account key and sends it over HTTPS for validation and
 scanning. This CLI API uses the key only for the request without saving it;
 evaluated checks, findings and coverage are then uploaded to your workspace.
 
-1. Create the service account and JSON key using either setup method above.
-2. Install or update [Runtz CLI](/docs/install-cli), then sign in with a token
-   generated for the workspace that should receive the scan.
-3. Configure your project and run the scan:
+The CLI setup has two steps: prepare cloud access, then run the Runtz commands.
+
+### 1. Prepare access
+
+Copy your **project ID** and create a dedicated service account with a JSON key.
+Choose either method, just as in the site setup:
+
+**Via Google Cloud Console**
+
+1. Open **IAM & Admin → Service Accounts** in the target project and select
+   **Create service account**. Name it `runtz-security`.
+2. Grant **Security Reviewer** on the project, then select **Continue → Done**.
+3. Open the account's **Keys → Add key → Create new key → JSON → Create**.
+   Keep the downloaded JSON file on the machine where you will run Runtz CLI.
+
+**Via gcloud CLI**
+
+Run with a project administrator identity:
 
 ```bash
+gcloud iam service-accounts create runtz-security \
+  --project=YOUR_PROJECT_ID --display-name="Runtz Security"
+gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+  --member="serviceAccount:runtz-security@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+  --role="roles/iam.securityReviewer"
+gcloud iam service-accounts keys create runtz-security-key.json \
+  --iam-account="runtz-security@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+  --project=YOUR_PROJECT_ID
+```
+
+Both methods produce the same credentials. Review [optional API setup](#start-with-the-resources-you-use)
+and [required read permissions](#required-read-permissions) for additional coverage.
+Unavailable APIs and missing permissions appear as skipped checks.
+
+### 2. Run Runtz CLI
+
+If this is your first time, [install Runtz CLI](/docs/install-cli). Create a token
+under **API tokens** for the workspace that should receive the scan, then run all
+the commands below in order. Fill in the configuration prompt with the credentials
+from step 1:
+
+```bash
+runtz update
 runtz login
 runtz gcp config
 runtz gcp

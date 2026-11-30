@@ -57,10 +57,47 @@ then revoke the old key in AWS. Existing IAM role connections remain readable.
 
 ## Scan with Runtz CLI
 
-Install or update [Runtz CLI](/docs/install-cli). Sign in using a token for the
-workspace that should receive your results, configure AWS, then scan:
+The CLI setup has two steps: prepare cloud access, then run the Runtz commands.
+
+### 1. Prepare access
+
+Copy your **12-digit account ID** and choose the **regions** to scan. Create a
+dedicated IAM user without console access using either method:
+
+**Via AWS console**
+
+1. Open **IAM → Users → Create user** and name the user `runtz-security`.
+2. Under **Permissions → Add permissions → Create inline policy → JSON**, paste
+   the [Runtz read-only policy](/docs/assets/runtz-aws-readonly-policy.json) and
+   save it as `RuntzReadOnly`.
+3. Open **Security credentials → Create access key**. Choose the use case matching
+   where you run Runtz and keep the **access key ID** and **secret access key**.
+
+**Via AWS CLI**
+
+Save the policy linked above as `runtz-readonly-policy.json` in your current
+directory. Run with an administrator identity and confirm the returned account
+is the one you want to scan:
 
 ```bash
+aws sts get-caller-identity
+aws iam create-user --user-name runtz-security
+aws iam put-user-policy --user-name runtz-security --policy-name RuntzReadOnly --policy-document file://runtz-readonly-policy.json
+aws iam create-access-key --user-name runtz-security
+```
+
+Keep the generated access key ID and secret access key for step 2. Use a unique
+user name consistently if `runtz-security` already exists.
+
+### 2. Run Runtz CLI
+
+If this is your first time, [install Runtz CLI](/docs/install-cli). Create a token
+under **API tokens** for the workspace that should receive your results, then run
+all the commands below in order. Fill in the configuration prompt with the
+credentials from step 1:
+
+```bash
+runtz update
 runtz login
 runtz aws config
 runtz aws
