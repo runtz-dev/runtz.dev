@@ -26,8 +26,8 @@ export const workflowSectionCopy: Record<Locale, WorkflowSectionCopy> = {
       caption: 'Illustrative horizontal workflow: clone the code, pass runtz SAST, then fail runtz SCA at a configured critical severity gate.',
     },
     web: {
-      title: 'Your security workspace', accent: 'in the runtz web interface.',
-      body: 'Explore scans, manage integrations, and prioritize security findings in one place.',
+      title: 'Integrate your environment', accent: 'in the runtz web interface.',
+      body: 'Configure integrations directly from your browser.',
     },
     integration: {
       caption: 'Illustrative integration setup: the cursor selects Continue under Connect through the site to choose the web interface.',
@@ -49,8 +49,8 @@ export const workflowSectionCopy: Record<Locale, WorkflowSectionCopy> = {
       caption: 'Pipeline horizontal ilustrativa: clona o código, passa no runtz SAST e falha no runtz SCA por um limite de criticidade configurado.',
     },
     web: {
-      title: 'Seu workspace de segurança', accent: 'na interface web do runtz.',
-      body: 'Explore scans, gerencie integrações e priorize achados de segurança em um só lugar.',
+      title: 'Integre seu ambiente', accent: 'na interface web do runtz.',
+      body: 'Configure integrações diretamente pelo navegador.',
     },
     integration: {
       caption: 'Configuração ilustrativa: o cursor clica em Continuar na opção Conectar pelo site para escolher a interface web.',
@@ -72,8 +72,8 @@ export const workflowSectionCopy: Record<Locale, WorkflowSectionCopy> = {
       caption: 'Pipeline horizontal ilustrativa: clona el código, pasa runtz SAST y falla runtz SCA por un umbral crítico configurado.',
     },
     web: {
-      title: 'Tu espacio de seguridad', accent: 'en la interfaz web de runtz.',
-      body: 'Explora análisis, gestiona integraciones y prioriza hallazgos de seguridad en un solo lugar.',
+      title: 'Integra tu entorno', accent: 'en la interfaz web de runtz.',
+      body: 'Configura integraciones directamente desde tu navegador.',
     },
     integration: {
       caption: 'Configuración ilustrativa: el cursor pulsa Continuar en Conectar desde el sitio para elegir la interfaz web.',
