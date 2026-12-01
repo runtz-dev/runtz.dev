@@ -1,0 +1,213 @@
+---
+title: Google Cloud scanning
+description: Connect a Google Cloud project, review partial coverage and configure read permissions for all supported checks.
+---
+
+# Google Cloud scanning
+
+Connect a project in **Cloud → Add cloud → Google Cloud → Connect through the site**. The guided setup
+supports Google Cloud Console and gcloud CLI. Runtz runs 32 read-only
+configuration checks and groups findings by severity, with evidence and remediation.
+A Google Cloud organization and Security Command Center are not required.
+
+## Start with the resources you use
+
+You can connect without enabling every resource API. Runtz scans the resources
+available through enabled APIs and the service account's read permissions.
+Unavailable APIs and denied permissions appear as **skipped checks**, so a partial
+scan can still produce useful findings. An empty findings list only describes
+the checks that were evaluated; review **Checks** for coverage.
+
+For coverage across all supported resource types, a project administrator can
+optionally enable the following APIs. This setup command changes API enablement;
+the scanner itself only reads configuration.
+
+```bash
+gcloud services enable \
+  cloudresourcemanager.googleapis.com \
+  compute.googleapis.com sqladmin.googleapis.com \
+  dns.googleapis.com container.googleapis.com \
+  storage.googleapis.com cloudkms.googleapis.com \
+  bigquery.googleapis.com logging.googleapis.com \
+  monitoring.googleapis.com \
+  --project=YOUR_PROJECT_ID
+```
+
+## Create the service account
+
+In **IAM & Admin → Service Accounts**, choose **Create service account**, name it
+`runtz-security`, and grant **Security Reviewer** on the target project.
+Alternatively, run:
+
+```bash
+gcloud iam service-accounts create runtz-security \
+  --project=YOUR_PROJECT_ID --display-name="Runtz Security"
+
+gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+  --member="serviceAccount:runtz-security@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+  --role="roles/iam.securityReviewer"
+```
+
+Security Reviewer is a starting role. Check the permissions below and grant any
+missing reads through an appropriate read-only or custom role. Runtz does not
+require Owner, Editor or write permissions. A successful connection verifies
+project access; it does not imply every check has access.
+
+## Required read permissions
+
+The following list reflects the current scanner rule catalog and collection
+calls. Grant these on the target project and relevant resources for all supported
+checks. Resource-level policies and other access restrictions can still limit
+coverage. No resources of a given type may produce a **not applicable** result.
+
+| Resource / API | Permissions |
+| --- | --- |
+| Project access validation — Resource Manager | `resourcemanager.projects.get` |
+| Project IAM — Resource Manager | `resourcemanager.projects.getIamPolicy` |
+| Compute Engine instances and project metadata | `compute.instances.list`, `compute.projects.get` |
+| VPC firewall rules — Compute Engine | `compute.firewalls.list` |
+| Cloud SQL | `cloudsql.instances.list`, `cloudsql.users.list` |
+| Cloud DNS | `dns.managedZones.list` |
+| Google Kubernetes Engine | `container.clusters.list` |
+| Cloud KMS | `cloudkms.locations.list`, `cloudkms.keyRings.list`, `cloudkms.cryptoKeys.list`, `cloudkms.cryptoKeys.getIamPolicy` |
+| Cloud Storage | `storage.buckets.list`, `storage.buckets.get`, `storage.buckets.getIamPolicy` |
+| BigQuery | `bigquery.datasets.get` |
+| Cloud Logging | `logging.logMetrics.list` |
+| Cloud Monitoring | `monitoring.alertPolicies.list` |
+
+BigQuery dataset listing is filtered by `bigquery.datasets.get`; there is no
+`bigquery.datasets.list` permission. If Resource Manager cannot be read,
+connection validation can fall back to reading Logging metrics or Monitoring
+alert policies. IAM checks still need their own API and permission.
+
+The [Google Security Reviewer role definition](https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityReviewer)
+is the reference for the role's current contents. Use skipped-check evidence to
+identify missing permissions by name and grant only the required reads.
+
+## Create and upload a key
+
+In the Console, open the service account and select **Keys → Add key → Create
+new key → JSON → Create**. Or use
+[gcloud to create a JSON key](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/keys/create):
+
+```bash
+gcloud iam service-accounts keys create runtz-security-key.json \
+  --iam-account="runtz-security@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+  --project=YOUR_PROJECT_ID
+```
+
+Upload the JSON file in Runtz, verify access, name the connection and select
+**Connect & start scan**. Keep keys out of source control. Organizations that
+block service account key creation need an administrator-approved approach;
+this integration currently uses JSON keys.
+
+## Scan with Runtz CLI
+
+Start the private read-only checks on Runtz Security from your terminal. The CLI
+reads your local service account key and sends it over HTTPS for validation and
+scanning. This CLI API uses the key only for the request without saving it;
+evaluated checks, findings and coverage are then uploaded to your workspace.
+
+The CLI setup has two steps: prepare cloud access, then run the Runtz commands.
+
+### 1. Prepare access
+
+Copy your **project ID** and create a dedicated service account with a JSON key.
+Choose either method, just as in the site setup:
+
+**Via Google Cloud Console**
+
+1. Open **IAM & Admin → Service Accounts** in the target project and select
+   **Create service account**. Name it `runtz-security`.
+2. Grant **Security Reviewer** on the project, then select **Continue → Done**.
+3. Open the account's **Keys → Add key → Create new key → JSON → Create**.
+   Keep the downloaded JSON file on the machine where you will run Runtz CLI.
+
+**Via gcloud CLI**
+
+Run with a project administrator identity:
+
+```bash
+gcloud iam service-accounts create runtz-security \
+  --project=YOUR_PROJECT_ID --display-name="Runtz Security"
+gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+  --member="serviceAccount:runtz-security@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+  --role="roles/iam.securityReviewer"
+gcloud iam service-accounts keys create runtz-security-key.json \
+  --iam-account="runtz-security@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+  --project=YOUR_PROJECT_ID
+```
+
+Both methods produce the same credentials. Review [optional API setup](#start-with-the-resources-you-use)
+and [required read permissions](#required-read-permissions) for additional coverage.
+Unavailable APIs and missing permissions appear as skipped checks.
+
+### 2. Run Runtz CLI
+
+[Install Runtz CLI](/docs/install-cli) if needed. The CLI guides you through
+configuration using the credentials from step 1:
+
+```bash
+runtz gcp config
+runtz gcp
+```
+
+If authentication is missing, the CLI asks you to run `runtz login`. Follow the
+API token link shown in the terminal, use a token for your destination workspace,
+then rerun `runtz gcp config`. No fields need to be filled in on the site.
+
+The configuration prompt asks for the **project ID**, **local JSON file path**
+and a connection name. Paths with spaces work without shell escaping at the
+prompt. The file stays where you keep it; the config stores its absolute path.
+Avoid moving or deleting the key while it is in use. Run `runtz gcp config` to
+update the path or replace the key.
+
+Running `runtz gcp` for the first time in an interactive terminal opens setup
+automatically, then continues to the scan. The `config` command by itself only
+validates and saves; it does not send a scan.
+
+On Linux, settings are stored in `~/.config/runtz/config.json` (directory `0700`,
+file `0600`). macOS and Windows use their native user config directories.
+`RUNTZ_CONFIG_DIR` overrides the directory. Login and cloud configurations coexist;
+logging out removes the Runtz token and keeps cloud configuration.
+
+For noninteractive configuration, supply the project and local key path:
+
+```bash
+runtz gcp config --project-id YOUR_PROJECT_ID --credentials-file ./runtz-security-key.json
+```
+
+In CI, use `RUNTZ_TOKEN` and a key file supplied by your secrets manager. Cloud
+CLIs are needed only for the optional setup commands, not to run Runtz scans.
+All cloud commands support the standard severity gate flags:
+
+```bash
+runtz gcp --high-threshold 1
+```
+
+The result is sent before a severity gate returns exit code `3`. Execution
+errors return `1`. Check **Cloud → Google Cloud → your project** or follow the
+result link in the terminal.
+CLI connections have no server-side schedule: rerun the command or schedule it
+in CI. A scope already connected through the site must be disconnected before
+switching to CLI scanning. Invalid or failed scans preserve the last published
+result; missing API access appears as incomplete coverage.
+
+## Manage connections
+
+After connecting a project, **Settings → Cloud** lists the connections visible
+in your selected workspace. Workspace owners and self-hosted administrators can
+replace JSON credentials or disconnect projects. Members can inspect connection
+details and findings. Scans run automatically every 12 hours.
+
+Replacing a key verifies access before saving it. Revoke the previous key in
+Google Cloud after replacement. Disconnecting removes the Runtz connection,
+stored credentials and scan results; it does not delete the Google service account.
+
+To delete a dedicated service account, use **Manage service account** in
+**Settings → Cloud**, then select that account in the Console and choose
+**Delete**. The same screen offers the
+[gcloud deletion command](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/delete).
+Run it as an administrator only when that account is no longer needed: deletion
+affects every connection or workload using it, including projects outside the
+current workspace. Disconnect the Runtz connection separately.
