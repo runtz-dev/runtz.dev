@@ -55,16 +55,17 @@ IAM dedicado con la política de solo lectura. Guarda el **access key ID** y la
 
 ### 2. Ejecutar Runtz CLI
 
-[Instala la CLI](/docs/install-cli) si es la primera vez. Ejecuta los comandos
-de abajo en orden e inicia sesión con un token del workspace de
-destino y ejecuta:
+[Instala la CLI](/docs/install-cli) si es necesario. La CLI te guía por la
+configuración con las credenciales del paso 1:
 
 ```bash
-runtz update
-runtz login
 runtz aws config
 runtz aws
 ```
+
+Si falta autenticación, la CLI te pide ejecutar `runtz login`. Sigue el enlace de
+API tokens que aparece en el terminal, usa un token del workspace de destino y
+vuelve a ejecutar `runtz aws config`. No necesitas completar campos en el sitio.
 
 El asistente solicita account ID, access key ID, secret access key, regiones y nombre.
 El secret se oculta al escribir y el acceso se verifica antes de guardar. En Linux,
