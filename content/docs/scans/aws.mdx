@@ -91,17 +91,17 @@ user name consistently if `runtz-security` already exists.
 
 ### 2. Run Runtz CLI
 
-If this is your first time, [install Runtz CLI](/docs/install-cli). Create a token
-under **API tokens** for the workspace that should receive your results, then run
-all the commands below in order. Fill in the configuration prompt with the
-credentials from step 1:
+[Install Runtz CLI](/docs/install-cli) if needed. The CLI guides you through
+configuration using the credentials from step 1:
 
 ```bash
-runtz update
-runtz login
 runtz aws config
 runtz aws
 ```
+
+If authentication is missing, the CLI asks you to run `runtz login`. Follow the
+API token link shown in the terminal, use a token for your destination workspace,
+then rerun `runtz aws config`. No fields need to be filled in on the site.
 
 The prompt asks for **account ID**, **access key ID**, **secret access key**,
 **regions** and a display name. The secret is hidden while typing. Configuration

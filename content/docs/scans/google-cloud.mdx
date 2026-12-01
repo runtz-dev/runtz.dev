@@ -144,17 +144,17 @@ Unavailable APIs and missing permissions appear as skipped checks.
 
 ### 2. Run Runtz CLI
 
-If this is your first time, [install Runtz CLI](/docs/install-cli). Create a token
-under **API tokens** for the workspace that should receive the scan, then run all
-the commands below in order. Fill in the configuration prompt with the credentials
-from step 1:
+[Install Runtz CLI](/docs/install-cli) if needed. The CLI guides you through
+configuration using the credentials from step 1:
 
 ```bash
-runtz update
-runtz login
 runtz gcp config
 runtz gcp
 ```
+
+If authentication is missing, the CLI asks you to run `runtz login`. Follow the
+API token link shown in the terminal, use a token for your destination workspace,
+then rerun `runtz gcp config`. No fields need to be filled in on the site.
 
 The configuration prompt asks for the **project ID**, **local JSON file path**
 and a connection name. Paths with spaces work without shell escaping at the
@@ -187,7 +187,7 @@ runtz gcp --high-threshold 1
 
 The result is sent before a severity gate returns exit code `3`. Execution
 errors return `1`. Check **Cloud → Google Cloud → your project** or follow the
-result link in the terminal. The setup screen can wait for your scan to arrive.
+result link in the terminal.
 CLI connections have no server-side schedule: rerun the command or schedule it
 in CI. A scope already connected through the site must be disconnected before
 switching to CLI scanning. Invalid or failed scans preserve the last published

@@ -55,16 +55,17 @@ para preencher a configuração no próximo passo.
 
 ### 2. Executar a Runtz CLI
 
-[Instale a CLI](/docs/install-cli) se for a primeira vez. Execute os comandos
-abaixo em ordem, entre com um token do workspace de destino,
-configure e execute:
+[Instale a CLI](/docs/install-cli) se necessário. A CLI orienta o preenchimento
+com as credenciais do passo 1:
 
 ```bash
-runtz update
-runtz login
 runtz aws config
 runtz aws
 ```
+
+Se faltar autenticação, a CLI pede para executar `runtz login`. Siga o link de
+API tokens exibido no terminal, use um token do workspace de destino e execute
+`runtz aws config` novamente. Não é necessário preencher campos no site.
 
 O assistente pede account ID, access key ID, secret access key, regiões e nome.
 O secret fica oculto durante a digitação. A configuração é validada antes de ser
