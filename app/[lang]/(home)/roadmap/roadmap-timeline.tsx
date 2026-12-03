@@ -35,9 +35,12 @@ function StatusBadge({
     );
   }
 
-  if (status === 'running' || status === 'testing') {
+  if (status === 'running' || status === 'testing' || status === 'preparing') {
     return (
-      <Badge variant="outline" className="rz-roadmap-badge rz-roadmap-badge-running">
+      <Badge
+        variant="outline"
+        className={cn('rz-roadmap-badge', status === 'preparing' ? 'rz-roadmap-badge-preparing' : 'rz-roadmap-badge-running')}
+      >
         <Spinner data-icon="inline-start" className="motion-reduce:animate-none" />
         {copy[status]}
       </Badge>
@@ -60,9 +63,9 @@ function MilestoneIndicator({ status }: { status: MilestoneStatus }) {
     );
   }
 
-  if (status === 'running' || status === 'testing') {
+  if (status === 'running' || status === 'testing' || status === 'preparing') {
     return (
-      <TimelineIndicator className="rz-roadmap-indicator rz-roadmap-indicator-running">
+      <TimelineIndicator className={cn('rz-roadmap-indicator', status === 'preparing' ? 'rz-roadmap-indicator-preparing' : 'rz-roadmap-indicator-running')}>
         <Spinner className="motion-reduce:animate-none" />
       </TimelineIndicator>
     );
@@ -82,7 +85,7 @@ export function RoadmapTimeline({ copy }: { copy: RoadmapCopy }) {
     <div className="rz-roadmap-frame rounded-2xl border px-5 py-10 sm:px-7 md:px-12 md:py-12">
       <h2 className="sr-only">{copy.timelineLabel}</h2>
       <Timeline
-        defaultValue={4}
+        defaultValue={milestones.filter(milestone => milestone.status === 'completed').length}
         className="mx-auto w-full max-w-3xl"
         render={<ol aria-label={copy.timelineLabel} />}
       >
@@ -110,7 +113,7 @@ export function RoadmapTimeline({ copy }: { copy: RoadmapCopy }) {
                 className={cn(
                   'flex items-start gap-2.5',
                   index % 2 === 1 && 'md:justify-end',
-                  (milestone.status === 'running' || milestone.status === 'testing') &&
+                  (milestone.status === 'running' || milestone.status === 'testing' || milestone.status === 'preparing') &&
                     'max-md:flex-col max-md:gap-1.5',
                 )}
               >

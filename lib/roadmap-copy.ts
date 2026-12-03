@@ -6,12 +6,12 @@ export type RoadmapCopy = {
   title: string;
   body: string;
   timelineLabel: string;
-  status: { completed: string; running: string; testing: string; pending: string };
+  status: { completed: string; running: string; testing: string; preparing: string; pending: string };
   milestones: {
     date?: string;
     title: string;
     emphasizedTitle?: string;
-    status: 'completed' | 'running' | 'testing' | 'pending';
+    status: 'completed' | 'running' | 'testing' | 'preparing' | 'pending';
   }[];
 };
 
@@ -24,17 +24,17 @@ export const roadmapCopy: Record<Locale, RoadmapCopy> = {
     },
     eyebrow: '1.0.0 - JAN 2027',
     title: 'Our Roadmap',
-    body: 'Start using runtz today to strengthen your security workflow—and stay ahead as every new capability ships.',
+    body: 'Thanks to our early users for helping refine the Release Candidate. Start using Runtz today and be part of what comes next.',
     timelineLabel: 'Runtz product roadmap',
-    status: { completed: 'Completed', running: 'Running', testing: 'Testing', pending: 'Pending' },
+    status: { completed: 'Completed', running: 'Running', testing: 'Testing', preparing: 'Launch prep', pending: 'Pending' },
     milestones: [
       { title: 'Project Initialized', status: 'completed' },
       { title: 'First Release Candidate Version', status: 'completed' },
       { title: 'First GitHub Star', status: 'completed' },
       { title: 'First Client', status: 'completed' },
-      { title: 'Cloud Scanning', status: 'testing' },
-      { title: 'Keep building Release Candidate Version', status: 'running' },
-      { date: 'Jan 2027', title: 'Launch', emphasizedTitle: '1.0.0 Version', status: 'pending' },
+      { title: 'Cloud Scanning', status: 'completed' },
+      { title: 'Polish 1.0.0 Release Candidate', status: 'running' },
+      { date: 'Jan 2027', title: 'Launch', emphasizedTitle: '1.0.0 Version', status: 'preparing' },
       { date: 'Jan 2027', title: 'Launch DAST', status: 'pending' },
     ],
   },
@@ -46,17 +46,17 @@ export const roadmapCopy: Record<Locale, RoadmapCopy> = {
     },
     eyebrow: '1.0.0 - JAN. 2027',
     title: 'Nosso roadmap',
-    body: 'Comece a usar o runtz hoje para fortalecer seu fluxo de segurança e acompanhe de perto cada nova funcionalidade.',
+    body: 'Obrigado aos nossos primeiros usuários por ajudarem a refinar a Release Candidate. Comece a usar a Runtz hoje e faça parte do que vem a seguir.',
     timelineLabel: 'Roadmap do produto Runtz',
-    status: { completed: 'Concluído', running: 'Em andamento', testing: 'Em testes', pending: 'Pendente' },
+    status: { completed: 'Concluído', running: 'Em andamento', testing: 'Em testes', preparing: 'Preparação para o lançamento', pending: 'Pendente' },
     milestones: [
       { title: 'Projeto iniciado', status: 'completed' },
       { title: 'Primeira versão Release Candidate', status: 'completed' },
       { title: 'Primeira estrela no GitHub', status: 'completed' },
       { title: 'Primeiro cliente', status: 'completed' },
-      { title: 'Scan de cloud', status: 'testing' },
-      { title: 'Evolução contínua da Release Candidate', status: 'running' },
-      { date: 'Jan. 2027', title: 'Lançamento', emphasizedTitle: 'da versão 1.0.0', status: 'pending' },
+      { title: 'Scan de cloud', status: 'completed' },
+      { title: 'Refinamento da Release Candidate 1.0.0', status: 'running' },
+      { date: 'Jan. 2027', title: 'Lançamento', emphasizedTitle: 'da versão 1.0.0', status: 'preparing' },
       { date: 'Jan. 2027', title: 'Lançamento do DAST', status: 'pending' },
     ],
   },
@@ -68,17 +68,17 @@ export const roadmapCopy: Record<Locale, RoadmapCopy> = {
     },
     eyebrow: '1.0.0 - ENE. 2027',
     title: 'Nuestro roadmap',
-    body: 'Empieza a usar runtz hoy para fortalecer tu flujo de seguridad y mantente al día con cada nueva función.',
+    body: 'Gracias a nuestros primeros usuarios por ayudar a perfeccionar la Release Candidate. Empieza a usar Runtz hoy y sé parte de lo que viene.',
     timelineLabel: 'Roadmap del producto Runtz',
-    status: { completed: 'Completado', running: 'En curso', testing: 'En pruebas', pending: 'Pendiente' },
+    status: { completed: 'Completado', running: 'En curso', testing: 'En pruebas', preparing: 'Preparación para el lanzamiento', pending: 'Pendiente' },
     milestones: [
       { title: 'Proyecto iniciado', status: 'completed' },
       { title: 'Primera versión Release Candidate', status: 'completed' },
       { title: 'Primera estrella en GitHub', status: 'completed' },
       { title: 'Primer cliente', status: 'completed' },
-      { title: 'Análisis de cloud', status: 'testing' },
-      { title: 'Evolución continua de la Release Candidate', status: 'running' },
-      { date: 'Ene. 2027', title: 'Lanzamiento', emphasizedTitle: 'de la versión 1.0.0', status: 'pending' },
+      { title: 'Análisis de cloud', status: 'completed' },
+      { title: 'Pulir la Release Candidate 1.0.0', status: 'running' },
+      { date: 'Ene. 2027', title: 'Lanzamiento', emphasizedTitle: 'de la versión 1.0.0', status: 'preparing' },
       { date: 'Ene. 2027', title: 'Lanzamiento de DAST', status: 'pending' },
     ],
   },

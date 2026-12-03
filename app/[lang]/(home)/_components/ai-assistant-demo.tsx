@@ -46,8 +46,8 @@ export function AiAssistantDemo({ copy }: {
   return (
     <figure ref={root} className="rz-ai-conversation flex min-w-0 flex-1 flex-col">
       <figcaption className="sr-only">{copy.label} {copy.question} {copy.answer}</figcaption>
-      <div className="relative flex-1 overflow-hidden rounded-xl border border-[#33445d] bg-[#0b111c] text-[#d9e5f6] shadow-[0_12px_32px_-24px_rgba(0,0,0,0.6)]">
-        <div className="rz-ai-window-bar flex min-h-9 items-center border-b border-white/7 bg-white/[0.025] px-3">
+      <div className="relative flex-1 overflow-hidden rounded-xl border border-[#071222]/10 bg-[#f7fbff] text-[#071222] shadow-[0_12px_32px_-24px_rgba(0,0,0,0.6)] dark:border-[#33445d] dark:bg-[#0b111c] dark:text-[#d9e5f6]">
+        <div className="rz-ai-window-bar flex min-h-9 items-center border-b border-[#071222]/10 bg-[#e5f0fb] px-3 dark:border-white/7 dark:bg-white/[0.025]">
           <span aria-hidden="true" className="flex gap-1.5">
             <span className="size-1.5 rounded-full bg-[#b56665]" />
             <span className="size-1.5 rounded-full bg-[#5d8ab9]" />
@@ -58,8 +58,8 @@ export function AiAssistantDemo({ copy }: {
         {/* Fixed text reserves the final layout; only the overlay is typed. */}
         <div aria-hidden="true" className="space-y-3 p-4 text-[13px] leading-5">
           <div>
-            <div className="ml-auto w-fit max-w-full rounded-lg border border-[#6db5ff]/15 bg-[#6db5ff]/7 px-3 py-2">
-              <p className="relative"><span className="invisible">{copy.question}</span><span className="absolute inset-0">{question}{!questionComplete && <span className="rz-terminal-cursor ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-[#6db5ff]" style={{ animationPlayState: playing ? 'running' : 'paused' }} />}</span></p>
+            <div className="ml-auto w-fit max-w-full rounded-lg border border-[#2f7eff]/20 bg-[#e5f0fb] px-3 py-2 dark:border-[#6db5ff]/15 dark:bg-[#6db5ff]/7">
+              <p className="relative"><span className="invisible">{copy.question}</span><span className="absolute inset-0">{question}{!questionComplete && <span className="rz-terminal-cursor ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-[#1d5fc7] dark:bg-[#6db5ff]" style={{ animationPlayState: playing ? 'running' : 'paused' }} />}</span></p>
             </div>
           </div>
 
@@ -67,15 +67,15 @@ export function AiAssistantDemo({ copy }: {
             {steps.map(step => {
               const shown = time >= step.start;
               const done = time >= step.done;
-              return <div key={step.name} className={`flex min-h-9 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-md border border-white/5 bg-white/[0.02] px-3 py-1.5 font-mono leading-5 transition-[opacity,transform] duration-300 motion-reduce:transition-none ${shown ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}>
-                {done ? <Check className="size-3.5 shrink-0 text-[#73dfac]" /> : <LoaderCircle className="size-3.5 shrink-0 animate-spin text-[#7f96b3] motion-reduce:animate-none" style={{ animationPlayState: playing ? 'running' : 'paused' }} />}
-                <span className="min-w-0 break-all text-xs text-[#88bcff]">{step.name}</span>
-                <span className="ml-auto hidden text-[11px] text-[#7f96b3] xl:block">{step.detail}</span>
+              return <div key={step.name} className={`flex min-h-9 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-md border border-[#071222]/10 bg-white px-3 py-1.5 font-mono leading-5 transition-[opacity,transform] duration-300 motion-reduce:transition-none dark:border-white/5 dark:bg-white/[0.02] ${shown ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}>
+                {done ? <Check className="size-3.5 shrink-0 text-[#15803d] dark:text-[#73dfac]" /> : <LoaderCircle className="size-3.5 shrink-0 animate-spin text-[#53657d] motion-reduce:animate-none dark:text-[#7f96b3]" style={{ animationPlayState: playing ? 'running' : 'paused' }} />}
+                <span className="min-w-0 break-all text-xs text-[#1d5fc7] dark:text-[#88bcff]">{step.name}</span>
+                <span className="ml-auto hidden text-[11px] text-[#53657d] dark:text-[#7f96b3] xl:block">{step.detail}</span>
               </div>;
             })}
           </div>
 
-          <div className={`rounded-lg border border-white/6 bg-white/[0.035] px-3 py-2 text-[#d3deee] transition-opacity duration-300 motion-reduce:transition-none ${time >= ANSWER_START ? 'opacity-100' : 'opacity-0'}`}>
+          <div className={`rounded-lg border border-[#071222]/10 bg-white px-3 py-2 text-[#102238] transition-opacity duration-300 motion-reduce:transition-none dark:border-white/6 dark:bg-white/[0.035] dark:text-[#d3deee] ${time >= ANSWER_START ? 'opacity-100' : 'opacity-0'}`}>
             <p className="relative"><span className="invisible">{copy.answer}</span><span className="absolute inset-0">{answer}</span></p>
           </div>
         </div>
