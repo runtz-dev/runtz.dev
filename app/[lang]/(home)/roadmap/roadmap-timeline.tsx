@@ -35,7 +35,7 @@ function StatusBadge({
     );
   }
 
-  if (status === 'running' || status === 'testing') {
+  if (status === 'running' || status === 'testing' || status === 'preparing') {
     return (
       <Badge variant="outline" className="rz-roadmap-badge rz-roadmap-badge-running">
         <Spinner data-icon="inline-start" className="motion-reduce:animate-none" />
@@ -60,7 +60,7 @@ function MilestoneIndicator({ status }: { status: MilestoneStatus }) {
     );
   }
 
-  if (status === 'running' || status === 'testing') {
+  if (status === 'running' || status === 'testing' || status === 'preparing') {
     return (
       <TimelineIndicator className="rz-roadmap-indicator rz-roadmap-indicator-running">
         <Spinner className="motion-reduce:animate-none" />
@@ -110,7 +110,7 @@ export function RoadmapTimeline({ copy }: { copy: RoadmapCopy }) {
                 className={cn(
                   'flex items-start gap-2.5',
                   index % 2 === 1 && 'md:justify-end',
-                  (milestone.status === 'running' || milestone.status === 'testing') &&
+                  (milestone.status === 'running' || milestone.status === 'testing' || milestone.status === 'preparing') &&
                     'max-md:flex-col max-md:gap-1.5',
                 )}
               >
