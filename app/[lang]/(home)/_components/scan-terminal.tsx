@@ -113,9 +113,9 @@ const terminalCopy = {
 };
 
 const tones = {
-  muted: 'text-[#8f969f]',
-  warning: 'text-[#f5c76c]',
-  success: 'text-[#73dfac]',
+  muted: 'text-[#53657d] dark:text-[#8f969f]',
+  warning: 'text-[#856100] dark:text-[#f5c76c]',
+  success: 'text-[#15803d] dark:text-[#73dfac]',
 };
 
 export function ScanTerminal({
@@ -147,39 +147,39 @@ export function ScanTerminal({
   ];
 
   return (
-    <figure className="rz-scan-terminal rz-scan-content min-w-0 w-full overflow-hidden bg-black text-[#eaf4ff]">
-      <figcaption className="flex min-h-12 items-center gap-3 border-b border-white/10 px-5 sm:px-6">
+    <figure className="rz-scan-terminal rz-scan-content min-w-0 w-full overflow-hidden bg-[#f7fbff] text-[#071222] dark:bg-black dark:text-[#eaf4ff]">
+      <figcaption className="flex min-h-12 items-center gap-3 border-b border-[#071222]/10 px-5 dark:border-white/10 sm:px-6">
         <span aria-hidden="true" className="hidden shrink-0 gap-1.5 sm:flex">
           <span className="size-1.5 rounded-full bg-[#42464d]" />
           <span className="size-1.5 rounded-full bg-[#42464d]" />
           <span className="size-1.5 rounded-full bg-[#42464d]" />
         </span>
-        <div className="min-w-0 flex-1">{header ?? <span className="block truncate font-mono text-[13px] text-[#aeb5c0]">{demo.title}</span>}</div>
+        <div className="min-w-0 flex-1">{header ?? <span className="block truncate font-mono text-[13px] text-[#53657d] dark:text-[#aeb5c0]">{demo.title}</span>}</div>
         {timer && <div className="flex shrink-0 items-center">{timer}</div>}
       </figcaption>
       {/* Static equivalent avoids announcing every typed character and output line. */}
       <pre className="sr-only">{copy.description}{'\n$ '}{demo.command}{'\n'}{output.map(line => line.text).join('\n')}</pre>
       <div aria-hidden="true" className="h-[340px] overflow-y-auto px-5 py-5 font-mono text-[13px] leading-6 sm:h-[320px] sm:px-6 sm:text-sm">
-        <div className="mb-4 flex items-start gap-2 text-[#f4f4f5]">
-          <span className="select-none text-[#73dfac]">$</span>
+        <div className="mb-4 flex items-start gap-2 text-[#071222] dark:text-[#f4f4f5]">
+          <span className="select-none text-[#1d5fc7] dark:text-[#73dfac]">$</span>
           <div className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
             <span>{demo.command.slice(0, characters)}</span>
-            {time < typingEnd && <span className="rz-terminal-cursor ml-0.5 inline-block h-[1em] w-[0.5em] translate-y-0.5 bg-[#d8e7fa]" style={{ animationPlayState: playing ? 'running' : 'paused' }} />}
+            {time < typingEnd && <span className="rz-terminal-cursor ml-0.5 inline-block h-[1em] w-[0.5em] translate-y-0.5 bg-[#53657d] dark:bg-[#d8e7fa]" style={{ animationPlayState: playing ? 'running' : 'paused' }} />}
           </div>
         </div>
         <div className="space-y-1">
           {output.map(line => {
             const shown = time >= typingEnd + line.after;
             return (
-              <p key={line.text} className={`${line.tone ? tones[line.tone] : 'text-[#d4d4d8]'} break-words transition-[opacity,transform] duration-200 motion-reduce:transition-none ${shown ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}>
+              <p key={line.text} className={`${line.tone ? tones[line.tone] : 'text-[#102238] dark:text-[#d4d4d8]'} break-words transition-[opacity,transform] duration-200 motion-reduce:transition-none ${shown ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}>
                 {line.text}
               </p>
             );
           })}
         </div>
         <div className={`mt-4 flex items-center gap-2 transition-opacity duration-200 motion-reduce:transition-none ${complete ? 'opacity-100' : 'opacity-0'}`}>
-          <span className="text-[#73dfac]">$</span>
-          <span className="inline-block h-[1em] w-[0.5em] bg-[#d8e7fa]" />
+          <span className="text-[#1d5fc7] dark:text-[#73dfac]">$</span>
+          <span className="inline-block h-[1em] w-[0.5em] bg-[#53657d] dark:bg-[#d8e7fa]" />
         </div>
       </div>
     </figure>

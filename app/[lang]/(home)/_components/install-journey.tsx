@@ -67,9 +67,9 @@ export function InstallJourney({ labels, locale }: {
           </div>
         </div>
 
-        <div role="tabpanel" id={`${id}-command`} aria-labelledby={`${id}-${selected.id}`} tabIndex={0} className="flex min-h-16 items-center gap-3 rounded-lg border border-white/15 bg-black px-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f7eff] sm:px-5">
-          <pre className="min-w-0 flex-1 whitespace-pre-wrap break-all font-mono text-sm leading-6 text-[#ededed]"><code><span aria-hidden="true" className="select-none text-[#7d8793]">{selected.id === 'windows' ? '> ' : '$ '}</span>{command}</code></pre>
-          <CopyCommandButton key={selected.id} value={command} label={labels.copyCommand} copiedLabel={labels.copied} className="!text-[#a8b5c6]" />
+        <div role="tabpanel" id={`${id}-command`} aria-labelledby={`${id}-${selected.id}`} tabIndex={0} className="flex min-h-16 items-center gap-3 rounded-lg border border-[#071222]/10 bg-[#f7fbff]/95 px-4 py-4 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f7eff] dark:border-white/15 dark:bg-black sm:px-5">
+          <pre className="min-w-0 flex-1 whitespace-pre-wrap break-all font-mono text-sm leading-6 text-[#071222] dark:text-[#ededed]"><code><span aria-hidden="true" className="select-none text-[#1d5fc7] dark:text-[#7d8793]">{selected.id === 'windows' ? '> ' : '$ '}</span>{command}</code></pre>
+          <CopyCommandButton key={selected.id} value={command} label={labels.copyCommand} copiedLabel={labels.copied} className="!text-[#53657d] hover:!bg-[#2f7eff]/10 hover:!text-[#1d5fc7] dark:!text-[#a8b5c6] dark:hover:!bg-[#6db5ff]/10 dark:hover:!text-[#d9e9ff]" />
         </div>
         <PipelineDemo locale={locale} />
       </div>
