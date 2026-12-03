@@ -65,6 +65,9 @@ html > body[data-scroll-locked] {
   --rz-roadmap-running-badge-bg: rgba(124, 58, 237, 0.09);
   --rz-roadmap-running-badge-border: rgba(124, 58, 237, 0.32);
   --rz-roadmap-running-badge-fg: #6d28d9;
+  --rz-roadmap-preparing-bg: rgba(47, 126, 255, 0.1);
+  --rz-roadmap-preparing-border: rgba(47, 126, 255, 0.34);
+  --rz-roadmap-preparing-fg: #1d5fc7;
   --rz-roadmap-pending-badge-bg: rgba(214, 158, 0, 0.1);
   --rz-roadmap-pending-badge-border: rgba(180, 128, 0, 0.34);
   --rz-roadmap-pending-badge-fg: #856100;
@@ -91,6 +94,9 @@ html > body[data-scroll-locked] {
   --rz-roadmap-running-badge-bg: rgba(124, 58, 237, 0.14);
   --rz-roadmap-running-badge-border: rgba(139, 92, 246, 0.36);
   --rz-roadmap-running-badge-fg: #a78bfa;
+  --rz-roadmap-preparing-bg: rgba(109, 181, 255, 0.12);
+  --rz-roadmap-preparing-border: rgba(109, 181, 255, 0.38);
+  --rz-roadmap-preparing-fg: #9fd6ff;
   --rz-roadmap-pending-badge-bg: rgba(245, 183, 0, 0.09);
   --rz-roadmap-pending-badge-border: rgba(245, 183, 0, 0.34);
   --rz-roadmap-pending-badge-fg: #facc15;
@@ -177,6 +183,13 @@ html > body[data-scroll-locked] {
   border-color: var(--rz-roadmap-running-badge-border);
   background: var(--rz-roadmap-running-badge-bg);
   color: var(--rz-roadmap-running-badge-fg);
+}
+
+.rz-roadmap-badge-preparing,
+.rz-roadmap-indicator-preparing {
+  border-color: var(--rz-roadmap-preparing-border);
+  background: var(--rz-roadmap-preparing-bg);
+  color: var(--rz-roadmap-preparing-fg);
 }
 
 .rz-roadmap-badge-pending {
