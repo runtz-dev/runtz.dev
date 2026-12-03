@@ -37,7 +37,10 @@ function StatusBadge({
 
   if (status === 'running' || status === 'testing' || status === 'preparing') {
     return (
-      <Badge variant="outline" className="rz-roadmap-badge rz-roadmap-badge-running">
+      <Badge
+        variant="outline"
+        className={cn('rz-roadmap-badge', status === 'preparing' ? 'rz-roadmap-badge-preparing' : 'rz-roadmap-badge-running')}
+      >
         <Spinner data-icon="inline-start" className="motion-reduce:animate-none" />
         {copy[status]}
       </Badge>
@@ -62,7 +65,7 @@ function MilestoneIndicator({ status }: { status: MilestoneStatus }) {
 
   if (status === 'running' || status === 'testing' || status === 'preparing') {
     return (
-      <TimelineIndicator className="rz-roadmap-indicator rz-roadmap-indicator-running">
+      <TimelineIndicator className={cn('rz-roadmap-indicator', status === 'preparing' ? 'rz-roadmap-indicator-preparing' : 'rz-roadmap-indicator-running')}>
         <Spinner className="motion-reduce:animate-none" />
       </TimelineIndicator>
     );
