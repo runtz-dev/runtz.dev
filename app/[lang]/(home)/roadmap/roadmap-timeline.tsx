@@ -82,7 +82,7 @@ export function RoadmapTimeline({ copy }: { copy: RoadmapCopy }) {
     <div className="rz-roadmap-frame rounded-2xl border px-5 py-10 sm:px-7 md:px-12 md:py-12">
       <h2 className="sr-only">{copy.timelineLabel}</h2>
       <Timeline
-        defaultValue={4}
+        defaultValue={milestones.filter(milestone => milestone.status === 'completed').length}
         className="mx-auto w-full max-w-3xl"
         render={<ol aria-label={copy.timelineLabel} />}
       >
