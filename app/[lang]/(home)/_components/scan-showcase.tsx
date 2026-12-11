@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } f
 import { Boxes, Cloud, Code, Container, ScanLine, Server, ShipWheel } from 'lucide-react';
 import type { LandingCopy } from '@/lib/landing-copy';
 import { localizedPath, type Locale } from '@/lib/i18n';
-import { AWSIcon, AzureIcon, GCPIcon } from './cloud-provider-icons';
+import { AWSIcon, AzureIcon, GCPIcon } from '@/components/cloud-provider-icons';
 import { SCAN_ROTATION_MS, ScanTerminal, cloudDemos, scanDemos } from './scan-terminal';
 import { useDemoClock } from './use-demo-clock';
 
