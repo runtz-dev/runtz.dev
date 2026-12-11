@@ -16,13 +16,15 @@ import {
   Server,
   ShipWheel,
   Terminal,
-  type LucideIcon,
 } from 'lucide-react';
-import { createElement } from 'react';
+import { createElement, type ComponentType, type SVGProps } from 'react';
+import { AWSIcon, AzureIcon, GCPIcon } from '@/components/cloud-provider-icons';
 import { docsContentRoute, docsImageRoute, docsRoute, sitePath, siteUrl } from './shared';
 import { i18n, localizedPath, pathLocale, type Locale } from './i18n';
 
-const sidebarIconByUrl: Record<string, LucideIcon> = {
+type SidebarIcon = ComponentType<SVGProps<SVGSVGElement>>;
+
+const sidebarIconByUrl: Record<string, SidebarIcon> = {
   '/docs': BookOpen,
   '/docs/install-cli': Terminal,
   '/docs/docker-compose': Boxes,
@@ -35,9 +37,12 @@ const sidebarIconByUrl: Record<string, LucideIcon> = {
   '/docs/scans/host': Server,
   '/docs/scans/container': Container,
   '/docs/scans/kubernetes': ShipWheel,
+  '/docs/scans/google-cloud': GCPIcon,
+  '/docs/scans/aws': AWSIcon,
+  '/docs/scans/azure': AzureIcon,
 };
 
-function sidebarIcon(Icon: LucideIcon) {
+function sidebarIcon(Icon: SidebarIcon) {
   return createElement(Icon, { 'aria-hidden': true, className: 'rz-sidebar-icon' });
 }
 
